@@ -1,103 +1,110 @@
-import Image from "next/image";
+"use client"
+import React, { useState } from "react"
 
-export default function Home() {
+const Page: React.FC = () => {
+  const [activePage, setActivePage] = useState<"home" | "about" | "contact">("home")
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gray-50 text-gray-800 font-sans flex flex-col">
+      {/* Navbar */}
+      <header className="bg-white shadow-md p-4 fixed w-full top-0 z-10">
+        <nav className="flex justify-center gap-8 font-medium">
+          <button
+            onClick={() => setActivePage("home")}
+            className={`hover:text-blue-600 ${activePage === "home" ? "text-blue-600 font-bold" : ""}`}
+          >
+            Home
+          </button>
+          <button
+            onClick={() => setActivePage("about")}
+            className={`hover:text-blue-600 ${activePage === "about" ? "text-blue-600 font-bold" : ""}`}
+          >
+            About
+          </button>
+          <button
+            onClick={() => setActivePage("contact")}
+            className={`hover:text-blue-600 ${activePage === "contact" ? "text-blue-600 font-bold" : ""}`}
+          >
+            Contact
+          </button>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
+      <main className="flex-1 pt-24 px-6">
+        {/* Home Page */}
+        {activePage === "home" && (
+          <section className="text-center max-w-3xl mx-auto space-y-6">
+            <h1 className="text-4xl font-bold mb-4 text-blue-700">Welcome to Abdul Rehman's Website</h1>
+            <p className="text-lg text-gray-600">
+              Ye Home Page hai jo Next.js 15 aur Tailwind CSS ke sath build kiya gaya hai.
+              Is project ka maqsad aapko ek simple aur professional design dikhana hai.
+            </p>
+            <img
+              src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80"
+              alt="Next.js Home"
+              className="mx-auto rounded-xl shadow-lg w-128 max-w-2xl"
             />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
+            <p className="text-lg text-gray-600">
+              Next.js ek React framework hai jo performance, SEO aur scalability ke liye famous hai. 
+              Aap iske zariye dynamic websites, blogs aur professional applications banasakte ho.
+            </p>
+            <p className="text-lg text-gray-600">
+              Tailwind CSS ke sath, styling aur responsive design banana aur bhi easy ho jata hai.
+              Ye dono tools milkar ek strong combination banate hain jo modern development ke liye best hai.
+            </p>
+          </section>
+        )}
+
+        {/* About Page */}
+        {activePage === "about" && (
+          <section className="max-w-3xl mx-auto space-y-6 text-center">
+            <h2 className="text-3xl font-bold mb-4 text-blue-700">About Us</h2>
+            <p className="text-lg text-gray-600">
+              Ye About Page hai. Abdul Rehman ka mission hai ke students aur developers ko modern 
+              web technologies ke bare me awareness mile aur wo apne projects easily build kar saken.
+            </p>
+            <p className="text-lg text-gray-600">
+              Next.js ko use karte hue, aap websites ko fast aur SEO-friendly bana sakte ho.
+              Ye React ke upar build hai aur aapko server-side rendering, static site generation,
+              aur API routes jaisi features provide karta hai.
+            </p>
+            <p className="text-lg text-gray-600">
+              Abdul Rehman believe karta hai ke clean aur professional design hi ek website ki 
+              success ka main factor hai. Isi wajah se Tailwind CSS ka istemal kiya gaya hai.
+            </p>
+          </section>
+        )}
+
+        {/* Contact Page */}
+        {activePage === "contact" && (
+          <section className="max-w-3xl mx-auto space-y-6 text-center">
+            <h2 className="text-3xl font-bold mb-4 text-blue-700">Contact Us</h2>
+            <p className="text-lg text-gray-600">
+              Agar aapko koi sawal hai ya aap project discuss karna chahte ho to niche diye gaye 
+              email aur phone number par rabta kar sakte ho.
+            </p>
+            <div className="space-y-2">
+              <a href="mailto:abdulrehmanbhatti976@gmail.com" className="block text-blue-600 hover:underline">
+                📧 abdulrehmanbhatti976@gmail.com
+              </a>
+              <a href="tel:+923458229007" className="block text-blue-600 hover:underline">
+                📞 345 8229007
+              </a>
+            </div>
+            <p className="text-lg text-gray-600">
+              Abdul Rehman hamesha developers ki madad karne ke liye available hain. 
+              Aap unse direct rabta kar ke guidance aur support hasil kar sakte ho.
+            </p>
+          </section>
+        )}
       </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+
+      {/* Footer */}
+      <footer className="bg-white shadow-inner text-center py-6 text-sm text-gray-500">
+        © {new Date().getFullYear()} Abdul Rehman | Built with Next.js 15 & Tailwind CSS
       </footer>
     </div>
-  );
+  )
 }
+
+export default Page
